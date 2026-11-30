@@ -28,7 +28,7 @@ The rule this file exists for:
 ```json
 {
   "matchDepTypes": ["peerDependencies"],
-  "matchPackageNames": ["loopzero", "create-loopzero", "@getloopscale/loopzero-**"],
+  "matchPackageNames": ["loopzero", "create-loopzero", "loopclaw", "loopzero-**"],
   "rangeStrategy": "replace"
 }
 ```

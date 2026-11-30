@@ -23,7 +23,8 @@
       "matchPackageNames": [
         "loopzero",
         "create-loopzero",
-        "@getloopscale/loopzero-**"
+        "loopclaw",
+        "loopzero-**"
       ],
       "rangeStrategy": "replace",
       "labels": [
@@ -41,9 +42,10 @@
         "peerDependencies"
       ],
       "matchPackageNames": [
-        "!@getloopscale/loopzero-**",
+        "!loopzero-**",
         "!loopzero",
-        "!create-loopzero"
+        "!create-loopzero",
+        "!loopclaw"
       ],
       "rangeStrategy": "widen"
     },
@@ -52,7 +54,8 @@
       "matchPackageNames": [
         "loopzero",
         "create-loopzero",
-        "@getloopscale/loopzero-**"
+        "loopclaw",
+        "loopzero-**"
       ],
       "matchDepTypes": [
         "dependencies",
