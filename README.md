@@ -1,6 +1,18 @@
-# renovate-config
+<p align="center">
+  <img src="./assets/renovate-config-header.png" alt="renovate-config, one dependency policy for every repository. One preset, extended by every LoopZero repository." width="100%">
+</p>
 
-The shared Renovate policy for the LoopZero ecosystem. One file, extended by every repository.
+<h1 align="center">One dependency policy for every repository.</h1>
+
+<p align="center">
+  The shared Renovate policy for the LoopZero repositories. One file, extended by every repository.
+</p>
+
+<p align="center">
+  <a href="#why-this-repository-has-this-exact-name"><strong>Why this name</strong></a> ·
+  <a href="#what-the-policy-says-and-why"><strong>What the policy says</strong></a> ·
+  <a href="#the-half-this-does-not-do"><strong>What it does not do</strong></a>
+</p>
 
 ```json
 {
