@@ -56,9 +56,17 @@ instead of failing.
 declaring support for it would be a claim nothing backs. Third-party peers — react, vite — get
 `widen`, because dropping a major that still works narrows our consumers' options for nothing.
 
-Renovate's `github-actions` manager is off while Dependabot still owns action SHAs. Two bots opening
-the same pull request is how a real update gets closed unread. When Dependabot is retired, delete
-that block rather than editing it, so the removal is a decision somebody made.
+Renovate runs in GitHub Actions, through `renovate.yml` in
+[`shared-workflows`](https://github.com/getloopscale/shared-workflows), with the LoopZero GitHub
+App. Updates land on `workspace`, where all work starts. A patch or minor update merges itself once
+every check on its branch passed, as a fast-forward push with no pull request, so the history keeps
+a single author. A major update, a peer range, and the weekly lock file refresh open a pull request
+instead. Peer ranges stay manual because changing one changes what consumers install against, and
+that needs a changeset Renovate cannot write.
+
+Renovate also owns the action SHAs pinned in `.github/workflows`, which Dependabot used to move.
+The `getloopscale/shared-workflows` references are left out on purpose: they follow the `v1` tag so
+that a fix reaches every repository at once.
 
 ## The half this does not do
 

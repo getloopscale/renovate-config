@@ -1,10 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate policy for the LoopZero ecosystem. Extend it with `\"extends\": [\"github>getloopscale/.github\"]` \u2014 one file to change when the policy changes, rather than nine that drift.",
+  "description": "Shared Renovate policy for the LoopZero ecosystem. Extend it with `\"extends\": [\"github>getloopscale/renovate-config\"]`, one file to change when the policy changes, rather than eleven that drift.",
   "extends": [
     "config:recommended",
     ":semanticCommits",
     ":semanticCommitTypeAll(chore)"
+  ],
+  "baseBranchPatterns": [
+    "workspace"
   ],
   "timezone": "America/Sao_Paulo",
   "schedule": [
@@ -15,6 +18,15 @@
     "dependencies"
   ],
   "packageRules": [
+    {
+      "description": "Patch and minor updates merge themselves into workspace once every check on their branch passed: a branch automerge is a fast-forward push, with no pull request and no merge commit, so the history keeps one author. Majors are left out and open a pull request for the owner.",
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "automerge": true,
+      "automergeType": "branch"
+    },
     {
       "description": "Peer ranges on our own packages. Dependabot does not look at peerDependencies for npm at all (dependabot-core#1242), which is why two ranges sat three and four majors behind until someone installed them by hand. This rule is the reason this config exists.",
       "matchDepTypes": [
@@ -84,6 +96,24 @@
       ],
       "groupName": "dev tooling",
       "semanticCommitScope": "deps-dev"
+    },
+    {
+      "description": "Never automerged, whatever the update type. A peer range is the contract a consumer installs against, so changing it needs a changeset and a CHANGELOG entry, and Renovate writes neither. It opens a pull request instead.",
+      "matchDepTypes": [
+        "peerDependencies"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "The reusable workflows and actions of getloopscale/shared-workflows are called by their moving `v1` tag on purpose: it is how a fix reaches every repository at once. Pinning or bumping them here would undo that.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "getloopscale/shared-workflows",
+        "getloopscale/shared-workflows/**"
+      ],
+      "enabled": false
     }
   ],
   "ignoreDeps": [
@@ -104,9 +134,5 @@
       "dependencies",
       "security"
     ]
-  },
-  "github-actions": {
-    "description": "Off, because Dependabot already raises the pull request that advances a pinned action SHA \u2014 in this repository's .github/dependabot.yml and in loopzero-sdk's. Two bots opening the same pull request is noise, and noise is how a real update gets closed unread. When Dependabot is retired, delete this block rather than editing it, so the removal is a decision someone made rather than a default that drifted back on.",
-    "enabled": false
   }
 }
